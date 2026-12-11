@@ -1,0 +1,5 @@
+FROM registry.opensuse.org/opensuse/tumbleweed:latest
+RUN zypper -n --gpg-auto-import-keys ref && \
+    zypper -n in --no-recommends rpm-build createrepo_c binutils tar xz zstd cpio findutils && \
+    zypper clean -a
+WORKDIR /work
