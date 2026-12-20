@@ -15,7 +15,7 @@ jobs:
   shellcheck:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: shellcheck -S style install.sh update.sh scripts/*.sh
 
   build:
@@ -29,7 +29,7 @@ jobs:
           zypper -n --gpg-auto-import-keys ref
           zypper -n in --no-recommends rpm-build binutils tar xz zstd cpio findutils \
             curl gpg2 gawk
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fetch and verify the official .deb
         run: scripts/fetch-official-deb.sh in | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build RPM
